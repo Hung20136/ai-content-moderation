@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Content Moderation</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+{% load static %}
+<link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="header-tag">AI-powered system</div>
+    <h1>Content <span>Moderation</span></h1>
+    <p class="subtitle">Kiểm duyệt nội dung văn bản và hình ảnh theo thời gian thực</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('text')">Văn bản</button>
+    <button class="tab-btn" onclick="switchTab('image')">Hình ảnh</button>
+  </div>
+
+  <!-- Text panel -->
+  <div class="panel" id="text-panel">
+    <div class="panel-label">Nhập nội dung cần kiểm duyệt</div>
+    <div class="textarea-wrap">
+      <textarea id="text-input" placeholder="Nhập văn bản tại đây..." maxlength="1000" oninput="updateCharCount(this)"></textarea>
+      <span class="char-count" id="char-count">0/1000</span>
+    </div>
+    <button class="submit-btn" onclick="moderateText()">Kiểm duyệt ngay</button>
+    <div class="loading" id="text-loading">
+      <div class="spinner"></div>
+      <span>Đang phân tích...</span>
+    </div>
+  </div>
+
+  <!-- Image panel -->
+  <div class="panel" id="image-panel" style="display:none">
+    <div class="panel-label">Tải ảnh lên để kiểm duyệt</div>
+    <div class="file-drop" id="file-drop">
+      <input type="file" id="image-input" accept="image/*" onchange="previewImage(this)">
+      <div class="file-icon">🖼</div>
+      <div class="file-text">Kéo thả ảnh vào đây hoặc <strong>click để chọn</strong></div>
+      <div class="file-text" style="font-size:12px">JPEG, PNG, WebP, GIF — tối đa 10MB</div>
+    </div>
+    <img id="image-preview">
+    <button class="submit-btn" onclick="moderateImage()">Kiểm duyệt ảnh</button>
+    <div class="loading" id="image-loading">
+      <div class="spinner"></div>
+      <span>Đang phân tích ảnh...</span>
+    </div>
+  </div>
+
+  <!-- Result -->
+  <div class="result" id="result-box">
+    <div class="result-header">
+      <div>
+        <div class="verdict" id="result-verdict">SAFE</div>
+        <div style="margin-top:4px">
+          <span class="verdict-badge safe" id="result-badge">SAFE</span>
+        </div>
+      </div>
+    </div>
+    <div class="scores" id="result-scores"></div>
+    <div class="reason-box" id="result-reason"></div>
+  </div>
+
+  <!-- History -->
+  <div class="history-section">
+    <div class="section-title">
+      <span><span class="realtime-dot"></span>Lịch sử kiểm duyệt</span>
+      <button class="refresh-btn" onclick="loadHistory()">Làm mới</button>
+    </div>
+    <div class="history-list" id="history-list">
+      <div class="empty-history">
+        <div class="empty-icon">📭</div>
+        <div class="empty-text">Chưa có lịch sử kiểm duyệt</div>
+        <div class="empty-sub">Kết quả sẽ xuất hiện sau khi bạn kiểm duyệt nội dung</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="{% static 'main.js' %}"></script>
+</body>
+</html>
